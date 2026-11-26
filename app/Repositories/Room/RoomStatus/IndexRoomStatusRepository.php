@@ -14,7 +14,7 @@ class IndexRoomStatusRepository extends BaseRepository
         $perPage = $request->input('perPage', 10);
         $sortBy = $request->input('sortBy', 'room_number');
         $sortOrder = $request->input('sortOrder', 'asc');
-        $roomTypeFilter = $request->input('roomType');
+        $roomTypeFilter = $request->input('roomType', null);
         $roomStatusFilter = $request->input('roomStatus');
 
         $allStatuses = [
@@ -54,6 +54,9 @@ class IndexRoomStatusRepository extends BaseRepository
             if ($roomTypeId) {
                 $roomsQuery = $roomsQuery->where('room_type_id', $roomTypeId);
             }
+        } else {
+            // If no roomType filter is provided, include all room types
+            $roomsQuery = $roomsQuery->whereHas('roomType');
         }
 
         // Apply filter if roomStatus is provided
