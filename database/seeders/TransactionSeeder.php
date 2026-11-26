@@ -74,6 +74,7 @@ class TransactionSeeder extends Seeder
                 ],
                 "number_of_guest" => 2,
                 "transaction_history_id" => null,
+                "created_by" => $faker->randomElement([4, 5, 6, 7, 8, 9]),
             ];
         }
         return $transactions;
@@ -123,6 +124,7 @@ class TransactionSeeder extends Seeder
             'check_out_date' => $transaction['checkOut']['date'],
             'check_out_time' => $transaction['checkOut']['time'],
             'number_of_guest' => $transaction['number_of_guest'],
+            'created_by' => $transaction['created_by'],
             'guest_id' => $transaction['id'],
             'transaction_history_id' => $transaction['transaction_history_id'],
             'created_at' => $now,

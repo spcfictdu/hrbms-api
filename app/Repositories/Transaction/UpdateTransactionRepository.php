@@ -409,9 +409,9 @@ class UpdateTransactionRepository extends BaseRepository
                         }
 
                         if (isset($request->paymentStatus)) {
-                            if (!$user->hasRole('ADMIN')) {
-                                return $this->fail('Only admin can void or refund a transaction');
-                            }
+                            // if (!$user->hasRole('ADMIN')) {
+                            //     return $this->fail('Only admin can void or refund a transaction');
+                            // }
 
                             $response = $this->voidRefundTransaction($transaction, $request);
                             if ($response === null) {
@@ -426,9 +426,9 @@ class UpdateTransactionRepository extends BaseRepository
                         }
 
                         if (isset($request->addonsPaymentStatus)) {
-                            if (!$user->hasRole('ADMIN')) {
-                                return $this->fail('Only admin can void or refund an item');
-                            }
+                            // if (!$user->hasRole('ADMIN')) {
+                            //     return $this->fail('Only admin can void or refund an item');
+                            // }
 
                             $response = $this->voidRefundAddons($transaction, $request);
                             if (!$response) {

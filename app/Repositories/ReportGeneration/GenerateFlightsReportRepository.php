@@ -10,10 +10,11 @@ class GenerateFlightsReportRepository extends BaseRepository
 {
     public function execute($request){
         $date = $request->query('date', now()->toDateString());
+        $user = auth()->user();
 
         $expectedFlightArrivals = Flight::whereDate('arrival_date', $date)
-            ->whereHas('createdBy', function ($query) {
-                if (!auth()->user()->hasRole('ADMIN')) {
+            ->whereHas('createdBy', function ($query) use ($user) {
+                if (!$user->hasRole('ADMIN')) {
                     $query->where('id', auth()->id());
                 }
             })
@@ -30,8 +31,8 @@ class GenerateFlightsReportRepository extends BaseRepository
             });
         
         $expectedFlightDepartures = Flight::whereDate('departure_date', $date)
-            ->whereHas('createdBy', function ($query) {
-                if (!auth()->user()->hasRole('ADMIN')) {
+            ->whereHas('createdBy', function ($query) use ($user) {
+                if (!$user->hasRole('ADMIN')) {
                     $query->where('id', auth()->id());
                 }
             })

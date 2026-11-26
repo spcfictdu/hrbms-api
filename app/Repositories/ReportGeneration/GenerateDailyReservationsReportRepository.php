@@ -18,6 +18,11 @@ class GenerateDailyReservationsReportRepository
         $date = $request->query('date', now()->toDateString());
 
         $expectedCheckIns = Transaction::with(['guest', 'room'])
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->whereDate('check_in_date', $date)
             ->whereNull('deleted_at')
             ->get()
@@ -32,6 +37,11 @@ class GenerateDailyReservationsReportRepository
             });
         
         $actualCheckIns = Transaction::with(['guest', 'room'])
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->whereDate('check_in_date', $date)
             ->where('status', 'CHECKED-IN')
             ->whereNull('deleted_at')
@@ -47,6 +57,11 @@ class GenerateDailyReservationsReportRepository
             });
 
         $expectedCheckOuts = Transaction::with(['guest', 'room'])
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->whereDate('check_out_date', $date)
             ->whereNull('deleted_at')
             ->get()
@@ -61,6 +76,11 @@ class GenerateDailyReservationsReportRepository
             });
 
         $actualCheckOuts = Transaction::with(['guest', 'room'])
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->whereDate('check_out_date', $date)
             ->where('status', 'CHECKED-OUT')
             ->whereNull('deleted_at')
@@ -76,6 +96,11 @@ class GenerateDailyReservationsReportRepository
             });
 
         $inHouse = Transaction::with(['guest', 'room'])
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->whereDate('check_in_date', '<=', $date)
             ->whereDate('check_out_date', '>', $date)
             ->whereNull('deleted_at')

@@ -30,7 +30,7 @@ return new class extends Migration
             $table->unsignedBigInteger('transaction_history_id')->nullable();
             $table->foreign('transaction_history_id')->references('id')->on('transaction_histories');
             $table->text('remarks')->nullable();
-            $table->foreignId('created_by')->constrained('users')->nullOnDelete();
+            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->softDeletes();
             $table->timestamps();
         });

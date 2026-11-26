@@ -24,7 +24,7 @@ return new class extends Migration
             $table->time('departure_time')->nullable();
             $table->date('arrival_date')->nullable();
             $table->time('arrival_time')->nullable();
-            $table->foreignId('created_by')->constrained('users')->nullOnDelete();
+            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

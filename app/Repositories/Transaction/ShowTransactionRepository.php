@@ -174,6 +174,7 @@ class ShowTransactionRepository extends BaseRepository
                     "checkOutDate" => $transaction->check_out_date,
                     "checkOutTime" => $transaction->check_out_time,
                     "createdAt" => $transaction->created_at,
+                    'createdBy' => optional($transaction->createdBy)->last_name . ', ' . optional($transaction->createdBy)->first_name,
                 ],
                 "transactionHistory" => [
                     "checkInDate" => $transactionHistory?->check_in_date,

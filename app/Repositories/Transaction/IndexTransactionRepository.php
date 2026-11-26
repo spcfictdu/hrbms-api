@@ -110,6 +110,7 @@ class IndexTransactionRepository extends BaseRepository
                 'totalReceived' => $totalPayments,
                 'refunded' => number_format((float) $totalRefund, 2, '.', ''),
                 'voided' => number_format((float) $totalVoided, 2, '.', ''),
+                'createdBy' => optional($transaction->createdBy)->last_name . ', ' . optional($transaction->createdBy)->first_name,
             ];
         });
 
