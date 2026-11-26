@@ -34,6 +34,7 @@ class CreateFlightRepository extends BaseRepository
                 'flight_number' => $request->arrivalFlightNumber,
                 'arrival_date' => $request->arrivalDate,
                 'arrival_time' => $request->arrivalTime,
+                'created_by' => auth()->id()
             ]);
 
             $departureFlight = Flight::create([
@@ -45,6 +46,7 @@ class CreateFlightRepository extends BaseRepository
                 'flight_number' => $request->departureFlightNumber,
                 'departure_date' => $request->departureDate,
                 'departure_time' => $request->departureTime,
+                'created_by' => auth()->id()
             ]);
 
             return $this->success('Flight detail created successfully', [$arrivalFlight, $departureFlight]);
@@ -60,6 +62,7 @@ class CreateFlightRepository extends BaseRepository
                 'flight_number' => $request->departureFlightNumber,
                 'departure_date' => $request->departureDate,
                 'departure_time' => $request->departureTime,
+                'created_by' => auth()->id()
             ]);
 
             return $this->success('Flight detail created successfully', $departureFlight);
@@ -74,6 +77,7 @@ class CreateFlightRepository extends BaseRepository
                 'flight_number' => $request->arrivalFlightNumber,
                 'arrival_date' => $request->arrivalDate,
                 'arrival_time' => $request->arrivalTime,
+                'created_by' => auth()->id()
             ]);
 
             return $this->success('Flight detail created successfully', $arrivalFlight);

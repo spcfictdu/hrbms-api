@@ -23,6 +23,7 @@ class Transaction extends Model
     protected $table = "transactions";
 
     protected $fillable = [
+        'created_by',
         'reference_number',
         'room_id',
         'room_total',
@@ -124,5 +125,10 @@ class Transaction extends Model
     public function allocations()
     {
         return $this->hasMany(PaymentAllocation::class, 'transaction_id');
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

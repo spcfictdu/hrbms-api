@@ -137,7 +137,8 @@ class CreateTransactionRepository extends BaseRepository
                 "check_out_time" => $request->checkOut['time'],
                 "number_of_guest" => $request->guest['extraPerson'],
                 "guest_id" => $guest->id,
-                "remarks" => $request->remarks ?? null
+                "remarks" => $request->remarks ?? null,
+                "created_by" => $user->id
             ]);
 
             // validate everything that can fail BEFORE any payment is written
@@ -145,19 +146,19 @@ class CreateTransactionRepository extends BaseRepository
             $discountModel = null;
             if ($request->discount) {
                 if (!isset($request->payment)) {
-                    return $this->error('A discount can only be applied together with a payment.');
+                    return $this->fail('A discount can only be applied together with a payment.');
                 }
 
                 $discountName = strtoupper($request->discount);
                 if ($discountName === 'VOUCHER') {
                     $voucher = Voucher::where('code', $request->voucherCode)->firstOrFail();
                     if ($voucher->status !== 'ACTIVE') {
-                        return $this->error('Voucher is not available');
+                        return $this->fail('Voucher is not available');
                     }
                 } else {
                     $discountModel = Discount::where('name', $discountName)->first();
                     if (!$discountModel) {
-                        return $this->error("Discount '$discountName' not found.");
+                        return $this->fail("Discount '$discountName' not found.");
                     }
                 }
             }
@@ -165,7 +166,7 @@ class CreateTransactionRepository extends BaseRepository
             if (isset($request->payment) && $request->payment['paymentType'] === 'CREDIT_CARD') {
                 $expiration = Carbon::createFromFormat('m/y', $request->payment['expirationDate'])->endOfMonth();
                 if ($expiration->lt(Carbon::now())) {
-                    return $this->error('Credit card is expired');
+                    return $this->fail('Credit card is expired');
                 }
             }
 
@@ -177,14 +178,14 @@ class CreateTransactionRepository extends BaseRepository
                     $cashierSession = CashierSession::where('user_id', $request->cashierId)->latest()->first();
 
                     if ($cashierSession->status === 'INACTIVE') {
-                        return $this->error('User\'s cashier is not open');
+                        return $this->fail('User\'s cashier is not open');
                     }
 
                 } elseif ($user->hasRole('FRONT DESK')) {
 
                     $cashierSession = $user->cashierSessions->where('status', 'ACTIVE')->first();
                     if (!$cashierSession) {
-                        return $this->error('User\'s cashier is not open');
+                        return $this->fail('User\'s cashier is not open');
                     }
 
                 }

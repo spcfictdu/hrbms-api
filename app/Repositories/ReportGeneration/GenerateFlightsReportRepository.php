@@ -12,6 +12,11 @@ class GenerateFlightsReportRepository extends BaseRepository
         $date = $request->query('date', now()->toDateString());
 
         $expectedFlightArrivals = Flight::whereDate('arrival_date', $date)
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->get()
             ->map(function ($flight) {
                 return [
@@ -25,6 +30,11 @@ class GenerateFlightsReportRepository extends BaseRepository
             });
         
         $expectedFlightDepartures = Flight::whereDate('departure_date', $date)
+            ->whereHas('createdBy', function ($query) {
+                if (!auth()->user()->hasRole('ADMIN')) {
+                    $query->where('id', auth()->id());
+                }
+            })
             ->get()
             ->map(function ($flight) {
                 return [

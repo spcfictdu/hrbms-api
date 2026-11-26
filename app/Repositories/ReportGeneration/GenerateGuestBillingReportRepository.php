@@ -114,6 +114,7 @@ class GenerateGuestBillingReportRepository extends BaseRepository
                     'paymentAmount' => number_format((float) ($payment->amount_received ?? 0), 2, '.', ''),
                     'paymentStatus' => null,
                     'user' => $payment->user->username ?? null,
+                    'user_full_name' => $payment->user ? $payment->user->last_name . ', ' . $payment->user->first_name : null,
                     'datetime' => Carbon::parse($payment->created_at)->format('Y-m-d H:i:s'),
                 ];
             });
@@ -177,6 +178,7 @@ class GenerateGuestBillingReportRepository extends BaseRepository
                 'paymentStatus' => $transaction->payment_status,
                 'folio' => $transformedRoomCharges,
                 'user' => $roomPayment->user->username ?? null,
+                'user_full_name' => $roomPayment->user ? $roomPayment->user->last_name . ', ' . $roomPayment->user->first_name : null,
                 'datetime' => Carbon::parse($transaction->created_at)->format('Y-m-d H:i:s'),
             ];
 
@@ -228,6 +230,7 @@ class GenerateGuestBillingReportRepository extends BaseRepository
             }
 
             return [
+                'createdBy' => $transaction->createdBy ? $transaction->createdBy->last_name . ', ' . $transaction->createdBy->first_name : null,
                 'guestName' => $guest->full_name,
                 'referenceNumber' => $referenceNumber,
                 'roomNumber' => $transaction->room->room_number,

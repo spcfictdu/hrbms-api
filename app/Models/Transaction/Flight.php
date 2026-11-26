@@ -22,6 +22,7 @@ class Flight extends Model
         'departure_time',
         'arrival_date',
         'arrival_time',
+        'created_by',
     ];
 
     protected $hidden = [
@@ -31,5 +32,9 @@ class Flight extends Model
 
     public function transaction() {
         return $this->belongsTo(Transaction::class, 'transaction_id');
+    }
+
+    public function createdBy() {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }
