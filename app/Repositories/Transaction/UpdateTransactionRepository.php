@@ -77,14 +77,14 @@ class UpdateTransactionRepository extends BaseRepository
                         $cashierSession = CashierSession::where('user_id', $request->cashierId)->latest()->first();
 
                         if ($cashierSession->status === 'INACTIVE') {
-                            return $this->error('User\'s cashier is not open');
+                            return $this->fail('User\'s cashier is not open');
                         }
 
                     } elseif ($user->hasRole('FRONT DESK')) {
 
                         $cashierSession = $user->cashierSessions->where('status', 'ACTIVE')->first();
                         if (!$cashierSession) {
-                            return $this->error('User\'s cashier is not open');
+                            return $this->fail('User\'s cashier is not open');
                         }
 
                     }
@@ -97,12 +97,12 @@ class UpdateTransactionRepository extends BaseRepository
                         if ($discountName === 'VOUCHER') {
                             $voucher = Voucher::where('code', $request->voucherCode)->firstOrFail();
                             if ($voucher->status !== 'ACTIVE') {
-                                return $this->error('Voucher is not available');
+                                return $this->fail('Voucher is not available');
                             }
                         } else {
                             $discountModel = Discount::where('name', $discountName)->first();
                             if (!$discountModel) {
-                                return $this->error("Discount '$discountName' not found.");
+                                return $this->fail("Discount '$discountName' not found.");
                             }
                         }
                     }
@@ -110,7 +110,7 @@ class UpdateTransactionRepository extends BaseRepository
                     if ($request->paymentType === 'CREDIT_CARD') {
                         $expiration = Carbon::createFromFormat('m/y', $request->expirationDate)->endOfMonth();
                         if ($expiration->lt(Carbon::now())) {
-                            return $this->error('Credit card is expired');
+                            return $this->fail('Credit card is expired');
                         }
                     }
 
@@ -320,7 +320,7 @@ class UpdateTransactionRepository extends BaseRepository
                                     // settle any leftover credit, then make sure nothing is owed
                                     $this->allocator->reconcile($transaction);
                                     if ($this->allocator->outstanding($transaction) > 0) {
-                                        return $this->error('Transaction not fully paid');
+                                        return $this->fail('Transaction not fully paid');
                                     }
                                     $transaction->refresh();
 
@@ -409,9 +409,13 @@ class UpdateTransactionRepository extends BaseRepository
                         }
 
                         if (isset($request->paymentStatus)) {
+                            if (!$user->hasRole('ADMIN')) {
+                                return $this->fail('Only admin can void or refund a transaction');
+                            }
+
                             $response = $this->voidRefundTransaction($transaction, $request);
                             if ($response === null) {
-                                return $this->error('Cannot void or refund room');
+                                return $this->fail('Cannot void or refund room');
                             }
                             if ($response->getStatusCode() < 400) {
                                 $transaction->room->update([
@@ -422,22 +426,26 @@ class UpdateTransactionRepository extends BaseRepository
                         }
 
                         if (isset($request->addonsPaymentStatus)) {
+                            if (!$user->hasRole('ADMIN')) {
+                                return $this->fail('Only admin can void or refund an item');
+                            }
+
                             $response = $this->voidRefundAddons($transaction, $request);
                             if (!$response) {
-                                return $this->error('Cannot void or refund item');
+                                return $this->fail('Cannot void or refund item');
                             }
                             return $this->finish($response);
                         }
 
                     } else {
-                        return $this->error('Transaction already voided or refunded');
+                        return $this->fail('Transaction already voided or refunded');
                     }
 
                 } else {
-                    return $this->error('Invalid status provided.');
+                    return $this->fail('Invalid status provided.');
                 }
             } else {
-                return $this->error('Transaction not found.');
+                return $this->fail('Transaction not found.');
             }
 
             DB::commit();
