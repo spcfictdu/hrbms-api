@@ -47,7 +47,8 @@ class CreateGuestTransactionRepository extends BaseRepository
                     "check_out_date" => $request->checkOut['date'],
                     "check_out_time" => $request->checkOut['time'],
                     // "number_of_guest" => $request->guest['numberOfGuest'],
-                    "guest_id" => $guest->id
+                    "guest_id" => $guest->id,
+                    "remarks" => $request->remarks ?? null
                 ]);
             }
 

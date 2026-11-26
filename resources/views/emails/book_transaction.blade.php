@@ -88,6 +88,7 @@
                     $email = $transaction->guest->email;
 
                     $bookedOn = \Carbon\Carbon::parse($transaction->created_at)->format('d M Y');
+                    $remarks = $transaction->remarks ?? 'None';
                 @endphp
 
                 <div style="margin-top: 16px;">
@@ -104,7 +105,7 @@
                             <h4 style="margin: 0;">Booked on</h4>
                             <p style="margin: 0 0 16px 0;"><small>{{ $bookedOn }}</small></p>
                             <h4 style="margin: 0;">Personal Request</h4>
-                            <p style="margin: 0;"><small>Please leave a bottle of champagne on the bedside table. [Sample only]</small></p>
+                            <p style="margin: 0;"><small>{{ $remarks }}</small></p>
                         </div>
                     </div>
                 </div>

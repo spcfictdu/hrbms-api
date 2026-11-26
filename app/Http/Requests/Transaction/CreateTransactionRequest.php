@@ -63,7 +63,9 @@ class CreateTransactionRequest extends ResponseRequest
             'checkIn.date' => ['required', 'date', 'after_or_equal:today'],
             'checkIn.time' => ['date_format:H:i'],
             'checkOut.date' => ['required', 'date', 'after:checkIn.date'],
-            'checkOut.time' => ['date_format:H:i']
+            'checkOut.time' => ['date_format:H:i'],
+
+            'remarks' => ['sometimes', 'nullable', 'string']
         ];
     }
 }

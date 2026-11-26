@@ -137,6 +137,7 @@ class CreateTransactionRepository extends BaseRepository
                 "check_out_time" => $request->checkOut['time'],
                 "number_of_guest" => $request->guest['extraPerson'],
                 "guest_id" => $guest->id,
+                "remarks" => $request->remarks ?? null
             ]);
 
             // validate everything that can fail BEFORE any payment is written

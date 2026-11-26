@@ -37,7 +37,8 @@ class GuestCreateTransactionRequest extends ResponseRequest
             'checkIn.date' => ['required', 'date'],
             'checkIn.time' => ['date_format:H:i'],
             'checkOut.date' => ['required', 'date'],
-            'checkOut.time' => ['date_format:H:i']
+            'checkOut.time' => ['date_format:H:i'],
+            'remarks' => ['sometimes', 'nullable', 'string']
         ];
     }
 }

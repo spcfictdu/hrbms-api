@@ -36,6 +36,7 @@ class Transaction extends Model
         'number_of_guest',
         'guest_id',
         'transaction_history_id',
+        'remarks',
         'created_at',
         'updated_at'
     ];

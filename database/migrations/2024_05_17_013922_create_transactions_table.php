@@ -29,6 +29,7 @@ return new class extends Migration
             $table->foreign('guest_id')->references('id')->on('guests')->onDelete('cascade');
             $table->unsignedBigInteger('transaction_history_id')->nullable();
             $table->foreign('transaction_history_id')->references('id')->on('transaction_histories');
+            $table->text('remarks')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
