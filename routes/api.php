@@ -54,6 +54,8 @@ Route::group([
     'prefix' => 'user'
 ], function ($route) {
     $route->get('/logout', [AuthController::class, 'logout']);
+    $route->put('/change-password/{user}', [AuthController::class, 'changePassword']);
+    $route->delete('/delete-account/{user}', [AuthController::class, 'deleteAccount']);
 });
 
 Route::post('user/register', [AuthController::class, 'register']);
