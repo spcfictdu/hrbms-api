@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('cashier_sessions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->decimal('opening_balance', 10, 2);
             $table->decimal('opening_adjustment', 10, 2)->default(0);
             $table->decimal('beginning_balance', 10, 2)->nullable();

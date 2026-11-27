@@ -120,6 +120,8 @@ class UserCashierController extends Controller
                     $data[] = [
                         'userId' => $user->id,
                         'cashierId' => $cashierIds[$user->id],
+                        'fullName' => $user->last_name . ', ' . $user->first_name,
+                        'username' => $user->username,
                         'message' => 'User has no cashier sessions',
                     ];
                     $id += 1;
@@ -161,6 +163,7 @@ class UserCashierController extends Controller
                     'userId' => $user->id,
                     'cashierId' => $cashierIds[$user->id],
                     'fullName' => $user->full_name,
+                    'username' => $user->username,
                     'status' => $userLatestCashierSession->status,
                     'openingBalance' => $userLatestCashierSession->opening_balance,
                     'openingAdjustment' => $userLatestCashierSession->opening_adjustment,
