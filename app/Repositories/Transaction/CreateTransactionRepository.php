@@ -138,7 +138,7 @@ class CreateTransactionRepository extends BaseRepository
                 "number_of_guest" => $request->guest['extraPerson'],
                 "guest_id" => $guest->id,
                 "remarks" => $request->remarks ?? null,
-                "created_by" => $user->id
+                "created_by" => $user?->id
             ]);
 
             // validate everything that can fail BEFORE any payment is written
@@ -172,7 +172,7 @@ class CreateTransactionRepository extends BaseRepository
 
             $payment = null;
 
-            if (isset($request->payment) && isset($transaction->id)) {
+            if ($user && isset($request->payment) && isset($transaction->id)) {
                 if ($user->hasRole('ADMIN')) {
 
                     $cashierSession = CashierSession::where('user_id', $request->cashierId)->latest()->first();

@@ -9,7 +9,7 @@ class ChangePasswordRepository extends BaseRepository
 {
     public function execute($user, $request)
     {
-        if (!auth()->user()->hasRole('ADMIN')) {
+        if (!auth()->user()->hasRole('ADMIN') && auth()->id() !== $user->id) {
             return response()->json(['message' => 'Not authorized'], 403);
         }
 
